@@ -1,0 +1,5 @@
+Install or Initialize NPM = "npm init -y"
+Globally Install Typescript = "npm i -D typescript"
+Initialize Typescript = "npx tsc --init"
+Start dev mode = "npx tsc"
+then run it = "node ts/index.ts"
