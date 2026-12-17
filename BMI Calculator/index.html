@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroBMI - Premium BMI & Health Calculator</title>
+    <meta name="description" content="Calculate your Body Mass Index (BMI) with ease. Check your weight category, view the formulas, and explore a comprehensive user guide.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons for clean look -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+    <!-- Background decorations -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <!-- SVG Gradient definition for Lucide icon -->
+                <svg width="0" height="0" style="position: absolute;">
+                    <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6366f1" />
+                        <stop offset="100%" stop-color="#a855f7" />
+                    </linearGradient>
+                </svg>
+                <i data-lucide="activity" class="logo-icon"></i>
+                <h1>Aero<span>BMI</span></h1>
+            </div>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+                <i data-lucide="sun" class="sun-icon"></i>
+                <i data-lucide="moon" class="moon-icon"></i>
+            </button>
+        </header>
+
+        <main>
+            <div class="grid-container">
+                <!-- Calculator Section -->
+                <section class="card calc-card">
+                    <div class="card-header">
+                        <h2>Calculate Your BMI</h2>
+                        <p class="subtitle">Enter your details below to estimate your body mass index.</p>
+                    </div>
+
+                    <div class="unit-selector">
+                        <button type="button" class="unit-btn active" id="btn-metric">Metric (kg/cm)</button>
+                        <button type="button" class="unit-btn" id="btn-imperial">Imperial (lbs/ft-in)</button>
+                    </div>
+
+                    <form id="bmi-form" novalidate>
+                        <!-- Metric Inputs -->
+                        <div id="metric-inputs" class="inputs-group active">
+                            <div class="input-wrapper">
+                                <label for="height-cm">Height (cm)</label>
+                                <div class="input-container">
+                                    <i data-lucide="ruler" class="input-icon"></i>
+                                    <input type="number" id="height-cm" placeholder="e.g. 175" min="50" max="250" required>
+                                    <span class="unit-label">cm</span>
+                                </div>
+                                <span class="error-msg" id="err-height-cm">Please enter a valid height (50 - 250 cm).</span>
+                            </div>
+
+                            <div class="input-wrapper">
+                                <label for="weight-kg">Weight (kg)</label>
+                                <div class="input-container">
+                                    <i data-lucide="weight" class="input-icon"></i>
+                                    <input type="number" id="weight-kg" placeholder="e.g. 70" min="10" max="300" required>
+                                    <span class="unit-label">kg</span>
+                                </div>
+                                <span class="error-msg" id="err-weight-kg">Please enter a valid weight (10 - 300 kg).</span>
+                            </div>
+                        </div>
+
+                        <!-- Imperial Inputs (Hidden by default) -->
+                        <div id="imperial-inputs" class="inputs-group">
+                            <div class="input-wrapper">
+                                <label>Height</label>
+                                <div class="double-input">
+                                    <div class="input-container">
+                                        <input type="number" id="height-ft" placeholder="ft" min="1" max="8" required>
+                                        <span class="unit-label">ft</span>
+                                    </div>
+                                    <div class="input-container">
+                                        <input type="number" id="height-in" placeholder="in" min="0" max="11" required>
+                                        <span class="unit-label">in</span>
+                                    </div>
+                                </div>
+                                <span class="error-msg" id="err-height-imp">Please enter valid feet (1-8) and inches (0-11).</span>
+                            </div>
+
+                            <div class="input-wrapper">
+                                <label for="weight-lbs">Weight (lbs)</label>
+                                <div class="input-container">
+                                    <i data-lucide="weight" class="input-icon"></i>
+                                    <input type="number" id="weight-lbs" placeholder="e.g. 150" min="20" max="700" required>
+                                    <span class="unit-label">lbs</span>
+                                </div>
+                                <span class="error-msg" id="err-weight-lbs">Please enter a valid weight (20 - 700 lbs).</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="calculate-btn" class="btn-primary">
+                            <span>Calculate BMI</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Results Section -->
+                <section class="card result-card placeholder-state" id="result-section">
+                    <!-- Default state inside results card -->
+                    <div class="result-placeholder" id="result-placeholder">
+                        <div class="placeholder-icon">
+                            <i data-lucide="scale"></i>
+                        </div>
+                        <h3>Your Results Will Appear Here</h3>
+                        <p>Fill out the details on the left and click calculate to view your BMI score and weight classification.</p>
+                    </div>
+
+                    <!-- Active state inside results card (Hidden initially) -->
+                    <div class="result-content hidden" id="result-content">
+                        <h2>Your Health Profile</h2>
+                        
+                        <div class="bmi-score-container">
+                            <div class="bmi-score-ring">
+                                <span class="bmi-val" id="bmi-val">0.0</span>
+                                <span class="bmi-label">BMI Score</span>
+                            </div>
+                        </div>
+
+                        <div class="category-badge" id="category-badge">Normal Weight</div>
+                        
+                        <p class="result-summary" id="result-summary">
+                            Your weight is in the healthy range. Maintaining a healthy weight helps prevent health problems.
+                        </p>
+
+                        <!-- Visual Gauge Slider -->
+                        <div class="gauge-container">
+                            <div class="gauge-bar">
+                                <div class="gauge-segment uw" title="Underweight (< 18.5)"></div>
+                                <div class="gauge-segment nw" title="Normal (18.5 - 24.9)"></div>
+                                <div class="gauge-segment ow" title="Overweight (25.0 - 29.9)"></div>
+                                <div class="gauge-segment ob" title="Obese (≥ 30.0)"></div>
+                            </div>
+                            <div class="gauge-pointer" id="gauge-pointer"></div>
+                            <div class="gauge-labels">
+                                <span>15.0</span>
+                                <span>18.5</span>
+                                <span>25.0</span>
+                                <span>30.0</span>
+                                <span>40.0</span>
+                            </div>
+                        </div>
+
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <span class="detail-title">Ideal Weight Range</span>
+                                <span class="detail-value" id="ideal-range">56.7 kg - 76.5 kg</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-title">Ponderal Index</span>
+                                <span class="detail-value" id="ponderal-index">12.4 kg/m³</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Formulas & Info Section -->
+            <section class="card formula-card">
+                <h2>The Science Behind BMI</h2>
+                <p class="subtitle">Understand the math and methodology used to calculate your Body Mass Index.</p>
+                
+                <div class="formula-grid">
+                    <div class="formula-box">
+                        <h3>Metric Formula</h3>
+                        <p>Used when heights are in meters and weights in kilograms.</p>
+                        <div class="math-expr">
+                            <span class="math-main">BMI = </span>
+                            <div class="fraction">
+                                <span class="num">Weight <span class="dim">(kg)</span></span>
+                                <span class="den">Height² <span class="dim">(m²)</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="formula-box">
+                        <h3>Imperial Formula</h3>
+                        <p>Used when heights are in inches and weights in pounds.</p>
+                        <div class="math-expr">
+                            <span class="math-main">BMI = 703 &times; </span>
+                            <div class="fraction">
+                                <span class="num">Weight <span class="dim">(lbs)</span></span>
+                                <span class="den">Height² <span class="dim">(in²)</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Guide Section -->
+            <section class="card guide-card">
+                <h2>User Guide & Information</h2>
+                <p class="subtitle">Everything you need to know about measuring, interpreting, and understanding your BMI.</p>
+
+                <div class="guide-tabs">
+                    <div class="guide-tab-headers">
+                        <button class="tab-btn active" data-tab="categories">Categories</button>
+                        <button class="tab-btn" data-tab="measurement">Accurate Measurement</button>
+                        <button class="tab-btn" data-tab="limitations">Limitations</button>
+                    </div>
+
+                    <div class="guide-tab-content">
+                        <!-- Tab 1: Categories -->
+                        <div class="tab-pane active" id="tab-categories">
+                            <p>BMI is a screening tool used to identify whether an individual is underweight, normal weight, overweight, or obese. Here is the standard classification defined by the World Health Organization (WHO):</p>
+                            
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Classification</th>
+                                            <th>BMI Range (kg/m²)</th>
+                                            <th>Health Risk</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="row-uw">
+                                            <td>Underweight</td>
+                                            <td>&lt; 18.5</td>
+                                            <td>Low (but increased risk of other clinical problems)</td>
+                                        </tr>
+                                        <tr class="row-nw">
+                                            <td>Normal Weight</td>
+                                            <td>18.5 &ndash; 24.9</td>
+                                            <td>Minimal</td>
+                                        </tr>
+                                        <tr class="row-ow">
+                                            <td>Overweight</td>
+                                            <td>25.0 &ndash; 29.9</td>
+                                            <td>Increased</td>
+                                        </tr>
+                                        <tr class="row-ob">
+                                            <td>Obese Class I (Moderate)</td>
+                                            <td>30.0 &ndash; 34.9</td>
+                                            <td>High</td>
+                                        </tr>
+                                        <tr class="row-ob">
+                                            <td>Obese Class II (Severe)</td>
+                                            <td>35.0 &ndash; 39.9</td>
+                                            <td>Very High</td>
+                                        </tr>
+                                        <tr class="row-ob">
+                                            <td>Obese Class III (Morbid)</td>
+                                            <td>&ge; 40.0</td>
+                                            <td>Extremely High</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Measurement -->
+                        <div class="tab-pane" id="tab-measurement">
+                            <div class="steps-grid">
+                                <div class="step-card">
+                                    <div class="step-num">1</div>
+                                    <h4>Height Measurement</h4>
+                                    <p>Stand straight against a wall with your bare feet flat. Keep your shoulders level, and look straight ahead. Use a pencil to mark the wall at the crown of your head, then measure from the floor to the mark.</p>
+                                </div>
+
+                                <div class="step-card">
+                                    <div class="step-num">2</div>
+                                    <h4>Weight Measurement</h4>
+                                    <p>Weigh yourself in the morning before eating breakfast, after using the bathroom, and in minimal clothing. Use a digital scale placed on a hard, flat surface (avoid carpets).</p>
+                                </div>
+
+                                <div class="step-card">
+                                    <div class="step-num">3</div>
+                                    <h4>Frequency</h4>
+                                    <p>Track your measurements at the same time of day once a week or once a month. Daily weight fluctuations of 1-2 kg are normal due to water retention and food intake.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 3: Limitations -->
+                        <div class="tab-pane" id="tab-limitations">
+                            <div class="alert-box">
+                                <i data-lucide="info" class="alert-icon"></i>
+                                <div class="alert-text">
+                                    <strong>Important Note:</strong> BMI is a general indicator and has limitations. It does not measure body fat directly.
+                                </div>
+                            </div>
+
+                            <p class="tab-desc">While BMI is a useful tool for general populations, it can misclassify weight status in certain individuals because it relies solely on weight and height:</p>
+                            
+                            <ul class="limitations-list">
+                                <li>
+                                    <strong>Athletes & Bodybuilders:</strong> Muscle is denser than fat. A muscular person may have a high BMI indicating "overweight" or "obese" despite having very low body fat.
+                                </li>
+                                <li>
+                                    <strong>Elderly Individuals:</strong> As people age, they lose muscle mass and bone density (sarcopenia) and may gain fat. Older adults can have a "normal" BMI but still carry high levels of body fat.
+                                </li>
+                                <li>
+                                    <strong>Children & Teens:</strong> Standard adult BMI ranges do not apply. BMI in youth must be calculated and plotted on growth charts that account for age and biological sex.
+                                </li>
+                                <li>
+                                    <strong>Different Ethnicities:</strong> Body composition can vary across ethnic groups. For instance, individuals of South Asian descent have a higher risk of cardiovascular diseases at lower BMI thresholds (e.g., &gt; 23 kg/m² for overweight).
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 AeroBMI. Designed for healthy living. All rights reserved.</p>
+            <p class="disclaimer">Disclaimer: This BMI Calculator is for informational purposes and should not be used as a substitute for professional medical advice.</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

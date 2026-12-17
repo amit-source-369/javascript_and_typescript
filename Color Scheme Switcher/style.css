@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Color Scheme Switcher Stylesheet
+   ========================================================================== */
+
+/* Design Tokens */
+:root {
+  --primary-font: 'Outfit', sans-serif;
+  --bg-transition: background 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --card-bg: rgba(15, 23, 42, 0.65);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  
+  /* Fallback values for dynamic color customization */
+  --active-color: #ff6b6b;
+  --bg-glow-color: #ff6b6b;
+}
+
+/* Global Reset & Base Setup */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--primary-font);
+  background-color: #0f172a; /* Sleek slate default background */
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  transition: var(--bg-transition);
+  position: relative;
+}
+
+/* Floating background glow blobs for advanced depth */
+.bg-glow {
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: -1;
+  opacity: 0.12;
+  transition: background 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bg-glow-1 {
+  top: -15%;
+  left: -15%;
+  background: var(--bg-glow-color);
+}
+
+.bg-glow-2 {
+  bottom: -15%;
+  right: -15%;
+  background: var(--bg-glow-color);
+  opacity: 0.08;
+}
+
+/* Centered Glassmorphic container card */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  padding: 44px 36px;
+  width: 90%;
+  max-width: 480px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+  animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Header Section */
+.header {
+  margin-bottom: 30px;
+}
+
+.icon-wrapper {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 18px;
+  color: var(--active-color);
+  transition: color 0.4s ease, background 0.4s ease;
+}
+
+.paint-icon {
+  width: 30px;
+  height: 30px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  margin-bottom: 6px;
+  background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+/* Color Switcher Container */
+.color-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 36px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Circular Color buttons */
+.color-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background-color: var(--btn-color);
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Active ring glow */
+.color-btn::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--btn-color);
+  opacity: 0;
+  transform: scale(0.75);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+}
+
+.color-btn:hover {
+  transform: scale(1.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.color-btn:active {
+  transform: scale(0.92);
+}
+
+.color-btn.active {
+  border-color: #ffffff;
+  transform: scale(1.05);
+}
+
+.color-btn.active::after {
+  opacity: 0.8;
+  transform: scale(1);
+}
+
+/* User Guide Panel */
+.guide-box {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  padding: 24px 28px;
+  text-align: left;
+  margin-bottom: 26px;
+}
+
+.guide-box h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.guide-box h2::before {
+  content: 'ℹ';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.guide-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guide-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.step-num {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.guide-list p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.guide-list p strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.guide-list code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.82rem;
+  color: var(--active-color);
+  transition: color 0.4s ease;
+}
+
+/* Footer Section */
+.footer {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* Animations */
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive Rules */
+@media (max-width: 480px) {
+  .card {
+    padding: 32px 24px;
+  }
+  
+  h1 {
+    font-size: 1.85rem;
+  }
+  
+  .color-switcher {
+    gap: 14px;
+    padding: 8px 12px;
+  }
+  
+  .color-btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .guide-box {
+    padding: 20px 20px;
+  }
+}

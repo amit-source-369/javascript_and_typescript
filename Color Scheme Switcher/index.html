@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimalist Color Scheme Switcher</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts for sleek premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Floating animated background glow blobs for a modern, fluid visual appeal -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Main Centered Glassmorphic Card -->
+  <div class="card">
+    <header class="header">
+      <div class="icon-wrapper">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="paint-icon">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122l9.37-9.37a2.121 2.121 0 113.007 3.007l-9.37 9.37a6.75 6.75 0 01-8.254-8.254l9.37-9.37a3 3 0 114.243 4.243l-9.37 9.37a1.5 1.5 0 11-2.122-2.122l9.37-9.37a.75.75 0 111.06 1.06l-9.37 9.37a3.75 3.75 0 105.3 5.3l9.37-9.37a4.5 4.5 0 10-6.364-6.364l-9.37 9.37a8.25 8.25 0 0010.5 10.5l9.37-9.37a.75.75 0 111.06 1.06l-9.37 9.37a9.75 9.75 0 01-13.8 0 9.75 9.75 0 010-13.8L16.2 3.42a6 6 0 118.486 8.486l-9.37 9.37a.75.75 0 01-1.06-1.06l9.37-9.37a4.5 4.5 0 00-6.364-6.364l-9.37 9.37a3 3 0 004.243 4.243l9.37-9.37a1.5 1.5 0 00-2.122-2.122l-9.37 9.37a6.75 6.75 0 008.254 8.254l9.37-9.37a2.121 2.121 0 00-3.007-3.007l-9.37 9.37a.75.75 0 01-1.06 0z" />
+        </svg>
+      </div>
+      <h1>Color Switcher</h1>
+      <p class="subtitle">Experience dynamic theme transitions</p>
+    </header>
+
+    <!-- Color Switcher Buttons Group: 4 circular selectors in the center -->
+    <div class="color-switcher" id="colorSwitcher">
+      <button class="color-btn active" data-color="#ff6b6b" style="--btn-color: #ff6b6b;" aria-label="Coral Red"></button>
+      <button class="color-btn" data-color="#06b6d4" style="--btn-color: #06b6d4;" aria-label="Teal Blue"></button>
+      <button class="color-btn" data-color="#8b5cf6" style="--btn-color: #8b5cf6;" aria-label="Violet Purple"></button>
+      <button class="color-btn" data-color="#f59e0b" style="--btn-color: #f59e0b;" aria-label="Golden Amber"></button>
+    </div>
+
+    <!-- User Guide explaining the mechanism -->
+    <section class="guide-box">
+      <h2>How It Works</h2>
+      <ol class="guide-list">
+        <li>
+          <span class="step-num">1</span>
+          <p><strong>Click a Circle:</strong> Click any of the four circular color buttons above.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <p><strong>Read Custom Data:</strong> JavaScript reads the hex value from the button's <code>data-color</code> attribute.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <p><strong>Transition Style:</strong> JavaScript updates the body's background color, triggering a smooth CSS fade transition.</p>
+        </li>
+      </ol>
+    </section>
+
+    <footer class="footer">
+      <p>Interactive Demo &bull; Vanilla JS &amp; CSS</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
